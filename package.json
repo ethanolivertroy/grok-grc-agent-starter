@@ -1,5 +1,5 @@
 {
-  "name": "grc-agents-starter",
+  "name": "grok-grc-agent-starter",
   "private": true,
   "type": "module",
   "description": "Two starter templates for GRC agents: a Grok Bot template for security questionnaires and two TypeScript Agent SDK (@grok/agent-sdk) agents for third-party risk management (vendor intake and continuous monitoring).",

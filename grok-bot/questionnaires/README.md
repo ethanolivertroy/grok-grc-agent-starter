@@ -12,7 +12,7 @@ Grok Bot template for answering customer security questionnaires and ad-hoc secu
 Even if the share link above is ever retired or disabled, the complete bot definition lives in [`recipe.json`](recipe.json) (formal schema in [`recipe.schema.json`](recipe.schema.json)). Open your main Grok Bot and paste:
 
 ```text
-Create a new Grok Bot from https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.json using its profile, standing rules (memory), skills, and routines (schema in recipe.schema.json). Then load https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/demo-approved-answers.md so we can test it.
+Create a new Grok Bot from https://raw.githubusercontent.com/ethanolivertroy/grok-grc-agent-starter/main/grok-bot/questionnaires/recipe.json using its profile, standing rules (memory), skills, and routines (schema in recipe.schema.json). Then load https://raw.githubusercontent.com/ethanolivertroy/grok-grc-agent-starter/main/grok-bot/questionnaires/demo-approved-answers.md so we can test it.
 ```
 
 ## Files

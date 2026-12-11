@@ -1,4 +1,4 @@
-# GRC Agents Starter: Grok Bot + Agent SDK
+# Grok GRC Agent Starter: Grok Bot + Agent SDK
 
 Two working agent templates (Grok Bot + Agent SDK) for compliance and security teams:
 
@@ -16,7 +16,7 @@ Every test runs locally against fictional company fixtures (`company/`, Meridian
 **Prefer to build directly from the repo (works even if the share link is ever retired)?** Point your main Grok Bot at `recipe.json`:
 
 ```text
-Create a new Grok Bot called "Security Questionnaires Bot" using the profile, standing rules (memory), skills, and routines in https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.json (schema in recipe.schema.json). Then load demo-approved-answers.md as my test knowledge base.
+Create a new Grok Bot called "Security Questionnaires Bot" using the profile, standing rules (memory), skills, and routines in https://raw.githubusercontent.com/ethanolivertroy/grok-grc-agent-starter/main/grok-bot/questionnaires/recipe.json (schema in recipe.schema.json). Then load demo-approved-answers.md as my test knowledge base.
 ```
 
 ## Repository layout

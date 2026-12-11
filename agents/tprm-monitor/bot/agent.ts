@@ -23,7 +23,7 @@ export default defineAgent({
   },
   tools: [],
   local: {
-    cwd: join(homedir(), ".cache", "grc-agents-starter", "tprm-monitor"),
+    cwd: join(homedir(), ".cache", "grok-grc-agent-starter", "tprm-monitor"),
   },
   hosting: {
     egressDomains: ["raw.githubusercontent.com", "www.cisa.gov"],

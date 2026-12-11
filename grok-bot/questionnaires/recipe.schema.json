@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.schema.json",
+  "$id": "https://raw.githubusercontent.com/ethanolivertroy/grok-grc-agent-starter/main/grok-bot/questionnaires/recipe.schema.json",
   "title": "Grok Bot Template Recipe",
   "description": "Portable schema for a Grok Bot template recipe (profile, standing rules/memory, skills, routines, plugins, and getting-started skill). Give recipe.json to your main Grok Bot to recreate the bot even without a share link.",
   "type": "object",

@@ -25,7 +25,7 @@ const MAX_EPSS_BYTES = 2 * 1024 * 1024;
  * 2000-character EPSS request.
  */
 const CVE_PATTERN = /CVE-\d{4}-\d{4,12}(?!\d)/gi;
-const USER_AGENT = "grc-agents-starter/0.1 (tprm-monitor feeds)";
+const USER_AGENT = "grok-grc-agent-starter/0.1 (tprm-monitor feeds)";
 
 export type KevVulnerability = {
   cveID: string;
