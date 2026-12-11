@@ -2,9 +2,15 @@
 
 Grok Bot template for answering customer security questionnaires and ad-hoc security questions strictly from an approved knowledge base. Once an answer is signed off into the KB, the bot answers matching internal Q&A threads directly verbatim while keeping missing answers, new drafts, and outbound customer emails behind human review.
 
+[![Security Questionnaires Bot: Add to Grok Bot](template-card.svg)](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)
+
+- **One-click template postcard:** [https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)
+- **Launch directly in Grok Bot:** [https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1](https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1)
+
 ## Files
 
-- [`recipe.json`](recipe.json): complete Grok Bot template recipe (`profile`, `memory`, `skills`, `routines`, `gettingStarted`)
+- [`template-card.svg`](template-card.svg): clickable template preview card linked to the live public Grok Bot template
+- [`recipe.json`](recipe.json): exact Grok Bot template recipe published to the share link (`profile`, `memory`, `skills`, `routines`, `gettingStarted`)
 - [`instructions.md`](instructions.md): copy-paste standing rules for manual setup
 - [`demo-approved-answers.md`](demo-approved-answers.md): five fictional Meridian Software KB entries for a 15-minute live build-along (omits SCIM and uptime SLA % so you can test the refusal rules)
 

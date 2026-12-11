@@ -2,8 +2,8 @@
   "profile": {
     "name": "Security Questionnaires Bot",
     "description": "Answers customer security questions verbatim from an approved knowledge base. Replies directly in authorized internal Q&A threads for approved KB entries, logs gaps for human sign-off, and prepares outbound customer emails as draft cards.",
-    "avatarColor": "blue",
-    "avatarShape": "blob"
+    "avatarColor": "cyan",
+    "avatarShape": "shield"
   },
   "memory": [
     {

@@ -7,11 +7,17 @@ Two working agent templates (Grok Bot + Agent SDK) for compliance and security t
 
 Every test runs locally against fictional company fixtures (`company/`, Meridian Software) with zero API keys required.
 
+## One-click Grok Bot template (Security Questionnaires)
+
+[![Security Questionnaires Bot: Add to Grok Bot](grok-bot/questionnaires/template-card.svg)](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)
+
+[Open public template postcard](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE) · [Launch directly in Grok Bot](https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1) · [Inspect recipe.json](grok-bot/questionnaires/recipe.json) · [15-minute manual build-along](grok-bot/questionnaires/README.md)
+
 ## Repository layout
 
 | Path | What it contains |
 | --- | --- |
-| `grok-bot/questionnaires/` | Grok Bot recipe (`recipe.json`), standing rules (`instructions.md`), and a sample approved knowledge base (`demo-approved-answers.md`) |
+| `grok-bot/questionnaires/` | Published Grok Bot template card (`template-card.svg`), recipe (`recipe.json`), standing rules (`instructions.md`), and a sample approved knowledge base (`demo-approved-answers.md`) |
 | `agents/vendor-intake/` | Agent SDK point-in-time TPRM intake agent: 30-day dedup, domain/KEV/EPSS lookups, `lookup_auditor`, deterministic `compute_risk_score`, and human-approved `record_assessment` |
 | `agents/tprm-monitor/` | Agent SDK continuous TPRM monitor: overdue reassessments, CISA KEV watch on registered vendors, shadow SaaS integration reconciliation, and human-approved `update_vendor_status` |
 | `company/` | Fictional Meridian Software vendor security policy, vendor registry, auditor registry, and scan fixtures |
@@ -40,7 +46,7 @@ Live model turns in the playground require a Cursor credential (`CURSOR_API_KEY`
 
 ## Setting up the Questionnaires Grok Bot
 
-Open `grok-bot/questionnaires/README.md` for step-by-step instructions. You can import `recipe.json` directly or paste `instructions.md` into a new Grok Bot and upload `demo-approved-answers.md` to test verbatim answering and gap abstention.
+Click the **Add to Grok Bot** template card above (or open [https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)) to import the published template directly with its standing rules, 4 skills, and 5 routines. You can also inspect `grok-bot/questionnaires/recipe.json` or follow the 15-minute manual build-along in `grok-bot/questionnaires/README.md` using `demo-approved-answers.md` to test verbatim answering and gap abstention.
 
 ## How the TPRM risk engine works
 
