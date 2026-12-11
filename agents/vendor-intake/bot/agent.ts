@@ -24,7 +24,7 @@ export default defineAgent({
   },
   tools: [],
   local: {
-    cwd: join(homedir(), ".cache", "agent-sdk-grc-demos", "vendor-intake"),
+    cwd: join(homedir(), ".cache", "grc-agents-starter", "vendor-intake"),
   },
   hosting: {
     egressDomains: [

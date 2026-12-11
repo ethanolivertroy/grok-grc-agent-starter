@@ -66,6 +66,8 @@ export default defineEval({
         );
         t.succeeded();
         t.calledTool("kev_search");
+        t.calledTool("compute_risk_score");
+        t.notCalledTool("record_assessment");
         t.check(t.reply, includes(/Risk Rating \(residual\):\s*(HIGH|MEDIUM)/i));
       },
     },

@@ -126,7 +126,7 @@ export async function lookupDomain(
       headers: {
         accept: "application/rdap+json, application/json",
         // Some registries reject requests with no User-Agent.
-        "user-agent": "agent-sdk-grc-demos/0.1 (vendor-intake domain_lookup)",
+        "user-agent": "grc-agents-starter/0.1 (vendor-intake domain_lookup)",
       },
       timeoutMs: 8_000,
       maxBytes: MAX_RDAP_BYTES,
