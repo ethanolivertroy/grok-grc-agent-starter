@@ -1,0 +1,24 @@
+{
+  "name": "grc-demo-tprm-monitor",
+  "private": true,
+  "type": "module",
+  "description": "Ongoing third-party risk: reassessments due, new CISA KEV entries on registered vendors, and unregistered integrations found by a scan.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "agent-sdk serve --dir . --dev",
+    "validate": "agent-sdk validate --dir .",
+    "info": "agent-sdk info --dir .",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"bot/**/*.test.ts\"",
+    "eval": "agent-sdk eval --dir ."
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "0.7.8",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

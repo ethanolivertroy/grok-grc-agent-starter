@@ -1,0 +1,24 @@
+{
+  "name": "grc-demo-vendor-intake",
+  "private": true,
+  "type": "module",
+  "description": "Point-in-time vendor security assessment: parse an intake, check the registry, query CISA KEV and FIRST EPSS, rate per policy, and record the assessment after approval.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "agent-sdk serve --dir . --dev",
+    "validate": "agent-sdk validate --dir .",
+    "info": "agent-sdk info --dir .",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"bot/**/*.test.ts\"",
+    "eval": "agent-sdk eval --dir ."
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "0.7.8",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scannedAt": "2026-09-19T05:00:00Z",
+  "method": "Simulated scan of package manifests, environment variable prefixes, and infrastructure providers. In a real deployment this file is produced by a scheduled job or a codebase scan agent.",
+  "integrations": [
+    { "vendor": "Cloudstack Hosting", "signals": ["terraform provider cloudstack", "CLOUDSTACK_ACCESS_KEY"] },
+    { "vendor": "Pinebridge Analytics", "signals": ["@pinebridge/browser", "PINEBRIDGE_WRITE_KEY"] },
+    { "vendor": "Lanternmail", "signals": ["lanternmail-node", "LANTERNMAIL_API_TOKEN"] },
+    { "vendor": "Orbit HR", "signals": ["ORBIT_HR_SCIM_TOKEN"] },
+    { "vendor": "Quillnote", "signals": ["SSO app: quillnote"] },
+    { "vendor": "Brightpath Payments", "signals": ["@brightpath/checkout", "BRIGHTPATH_SECRET_KEY"] },
+    { "vendor": "Sundial Support", "signals": ["sundial-widget.js", "SUNDIAL_API_KEY"] },
+    { "vendor": "Fathomsearch", "signals": ["fathomsearch-client", "FATHOM_API_KEY"] },
+    { "vendor": "Ridgeline Monitoring", "signals": ["@ridgeline/apm", "RIDGELINE_APM_TOKEN"] }
+  ]
+}

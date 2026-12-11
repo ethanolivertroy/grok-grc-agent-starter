@@ -1,0 +1,53 @@
+{
+  "name": "Meridian Software, Inc.",
+  "shortName": "Meridian",
+  "asOf": "2026-09-21",
+  "product": "Ledgerline, a cloud accounting platform for mid-market companies",
+  "domain": "meridian.example",
+  "website": "https://meridian.example",
+  "trustCenterUrl": "https://trust.meridian.example",
+  "statusPageUrl": "https://status.meridian.example",
+  "securityContact": "security@meridian.example",
+  "vulnerabilityReports": "security-reports@meridian.example",
+  "tprmMailbox": "tprm@meridian.example",
+  "certifications": {
+    "held": [
+      {
+        "name": "SOC 2 Type II",
+        "scope": "Ledgerline platform",
+        "auditor": "an independent CPA firm",
+        "reportPeriodEnd": "2026-06-30",
+        "access": "Report available on the trust center under NDA"
+      },
+      {
+        "name": "ISO/IEC 27001:2022",
+        "scope": "Ledgerline platform and supporting corporate systems",
+        "certifiedOn": "2026-05-12",
+        "access": "Certificate public on the trust center"
+      }
+    ],
+    "notHeld": [
+      {
+        "name": "FedRAMP",
+        "position": "Meridian is not FedRAMP authorized and is not pursuing authorization."
+      },
+      {
+        "name": "HIPAA BAA",
+        "position": "Meridian does not sign Business Associate Agreements. Ledgerline is not designed for protected health information."
+      },
+      {
+        "name": "PCI DSS",
+        "position": "Cardholder data is handled by a PCI DSS certified payment processor. Meridian completes SAQ-A annually."
+      }
+    ]
+  },
+  "owners": {
+    "grcLead": "GRC lead",
+    "securityOnCall": "security on-call",
+    "legal": "legal team",
+    "accountTeam": "account team"
+  },
+  "approvedTrustCenterPlatforms": [
+    "trust.meridian.example"
+  ]
+}

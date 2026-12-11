@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+memory/
+.agent-serve/
+.agent-sdk/
+*.log
+.DS_Store
+
+# Written by the demo agents at runtime (approved writes land here, never in
+# the tracked fixtures)
+company/vendors/assessments/*.md
+!company/vendors/assessments/README.md
+company/kb/proposals/*.md
+!company/kb/proposals/README.md
+company/**/*.local.json
+company/**/*.local.jsonl

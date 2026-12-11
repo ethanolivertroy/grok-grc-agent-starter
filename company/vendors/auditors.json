@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-14",
+  "entries": [
+    {
+      "id": "harborview-assurance",
+      "name": "Harborview Assurance LLP",
+      "aliases": ["Harborview LLP", "Harborview Assurance (formerly Harborview & Reed)"],
+      "kind": ["cpa-firm"],
+      "status": "trusted",
+      "programs": ["cpa-firm", "pcaob-registered"],
+      "accreditation": {
+        "aicpaPeerReview": {
+          "result": "pass",
+          "date": "2025-11-18",
+          "detail": "System review pass with no deficiencies"
+        },
+        "nasbaFirmLicense": {
+          "status": "active",
+          "state": "MA",
+          "checkedOn": "2026-08-01"
+        }
+      },
+      "evidence": ["https://auditors.meridian.example/harborview-peer-review"],
+      "sources": [
+        {
+          "list": "aicpa-peer-review-public-file",
+          "url": "https://peerreview.aicpa.org/public_file_search.html",
+          "checkedOn": "2026-08-01",
+          "result": "Enrolled; latest accepted review pass (2025-11-18)"
+        }
+      ],
+      "concerns": [],
+      "location": { "city": "Boston", "state": "MA", "country": "US" },
+      "founded": "2011",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-08-01",
+      "notes": "Fictional trusted CPA firm for demo SOC 2 reports."
+    },
+    {
+      "id": "verity-cert-global",
+      "name": "VerityCert Global Ltd.",
+      "aliases": ["VerityCert", "VCG Certification"],
+      "kind": ["iso-certification-body"],
+      "status": "trusted",
+      "programs": ["iso-cb"],
+      "accreditation": {
+        "isoAccreditation": {
+          "accreditationBody": "ANAB",
+          "iafMlaCoversIsms": true,
+          "standards": ["ISO/IEC 27001:2022", "ISO/IEC 27701:2019"],
+          "certSearchId": "VCG-DEMO-001",
+          "url": "https://www.iafcertsearch.org/"
+        }
+      },
+      "evidence": ["https://auditors.meridian.example/verity-cert-accreditation"],
+      "sources": [
+        {
+          "list": "iaf-certsearch-iso27001",
+          "url": "https://www.iafcertsearch.org/",
+          "checkedOn": "2026-08-01",
+          "result": "Accredited by IAF MLA signatory ANAB for ISO/IEC 27001"
+        }
+      ],
+      "concerns": [],
+      "location": { "city": "London", "country": "GB" },
+      "founded": "2008",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-08-01",
+      "notes": "Fictional accredited ISO 27001 certification body. Not a CPA firm, so answers unknown for SOC 2."
+    },
+    {
+      "id": "capstone-audit-partners",
+      "name": "Capstone Audit & Advisory LLP",
+      "aliases": ["Capstone Audit Partners", "Capstone Compliance"],
+      "kind": ["cpa-firm", "iso-certification-body"],
+      "status": "trusted",
+      "programs": ["cpa-firm", "iso-cb", "pci-qsa"],
+      "accreditation": {
+        "aicpaPeerReview": {
+          "result": "pass",
+          "date": "2025-09-10",
+          "detail": "System review pass"
+        },
+        "nasbaFirmLicense": {
+          "status": "active",
+          "state": "CA",
+          "checkedOn": "2026-08-01"
+        },
+        "isoAccreditation": {
+          "accreditationBody": "ANAB",
+          "iafMlaCoversIsms": true,
+          "standards": ["ISO/IEC 27001:2022"],
+          "certSearchId": "CAP-DEMO-002",
+          "url": "https://www.iafcertsearch.org/"
+        }
+      },
+      "evidence": ["https://auditors.meridian.example/capstone-accreditations"],
+      "sources": [
+        {
+          "list": "aicpa-peer-review-public-file",
+          "url": "https://peerreview.aicpa.org/public_file_search.html",
+          "checkedOn": "2026-08-01",
+          "result": "Enrolled; latest accepted review pass (2025-09-10)"
+        },
+        {
+          "list": "iaf-certsearch-iso27001",
+          "url": "https://www.iafcertsearch.org/",
+          "checkedOn": "2026-08-01",
+          "result": "Accredited by ANAB for ISO/IEC 27001"
+        }
+      ],
+      "concerns": [],
+      "location": { "city": "San Francisco", "state": "CA", "country": "US" },
+      "founded": "2014",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-08-01",
+      "notes": "Fictional dual-accredited CPA firm and ISO certification body."
+    },
+    {
+      "id": "ridgeway-cpa",
+      "name": "Ridgeway CPA Group PC",
+      "aliases": ["Ridgeway CPAs"],
+      "kind": ["cpa-firm"],
+      "status": "conditional",
+      "programs": ["cpa-firm"],
+      "accreditation": {
+        "aicpaPeerReview": {
+          "result": "pass-with-deficiencies",
+          "date": "2025-06-15",
+          "detail": "Pass with deficiencies on documentation sampling"
+        },
+        "nasbaFirmLicense": {
+          "status": "active",
+          "state": "IL",
+          "checkedOn": "2026-08-01"
+        }
+      },
+      "evidence": [],
+      "sources": [
+        {
+          "list": "aicpa-peer-review-public-file",
+          "url": "https://peerreview.aicpa.org/public_file_search.html",
+          "checkedOn": "2026-08-01",
+          "result": "Pass with deficiencies (2025-06-15)"
+        }
+      ],
+      "concerns": [
+        {
+          "kind": "disciplinary",
+          "summary": "Latest AICPA peer review passed with deficiencies; inspect Section 4 test procedures directly before granting credit.",
+          "sources": ["https://peerreview.aicpa.org/public_file_search.html"],
+          "recordedOn": "2026-08-01"
+        }
+      ],
+      "location": { "city": "Chicago", "state": "IL", "country": "US" },
+      "founded": "2019",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-02-01",
+      "notes": "Fictional conditional firm: full credit applies only when the report itself is reviewed directly."
+    },
+    {
+      "id": "quickstamp-compliance",
+      "name": "QuickStamp Compliance",
+      "aliases": ["QuickStamp", "QuickStamp Assurance"],
+      "kind": ["compliance-platform"],
+      "status": "not-reputable",
+      "programs": [],
+      "accreditation": {},
+      "evidence": [],
+      "sources": [],
+      "concerns": [
+        {
+          "kind": "internal-decision",
+          "summary": "Issues automated self-attestations marketed as independent audits without independent control testing.",
+          "sources": ["https://auditors.meridian.example/quickstamp-review"],
+          "recordedOn": "2026-07-15"
+        }
+      ],
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-07-15",
+      "nextReview": "2027-07-15",
+      "notes": "Fictional not-reputable compliance platform. Reports produced through it earn zero credit and floor residual risk at HIGH."
+    },
+    {
+      "id": "miller-associates-boston",
+      "name": "Miller & Associates LLP",
+      "aliases": ["Miller and Associates"],
+      "kind": ["cpa-firm"],
+      "status": "trusted",
+      "programs": ["cpa-firm"],
+      "accreditation": {
+        "aicpaPeerReview": {
+          "result": "pass",
+          "date": "2025-10-01",
+          "detail": "System review pass"
+        },
+        "nasbaFirmLicense": {
+          "status": "active",
+          "state": "MA",
+          "checkedOn": "2026-08-01"
+        }
+      },
+      "evidence": ["https://auditors.meridian.example/miller-boston-peer-review"],
+      "sources": [
+        {
+          "list": "aicpa-peer-review-public-file",
+          "url": "https://peerreview.aicpa.org/public_file_search.html",
+          "checkedOn": "2026-08-01",
+          "result": "Enrolled; pass (2025-10-01)"
+        }
+      ],
+      "concerns": [],
+      "location": { "city": "Boston", "state": "MA", "country": "US" },
+      "matchRequires": "name-and-location",
+      "founded": "2005",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-08-01",
+      "notes": "Shared surname entry: requires a matching location to disambiguate from Miller & Associates in Austin, TX."
+    },
+    {
+      "id": "miller-associates-austin",
+      "name": "Miller & Associates PC",
+      "aliases": ["Miller and Associates"],
+      "kind": ["cpa-firm"],
+      "status": "unknown",
+      "programs": ["cpa-firm"],
+      "accreditation": {
+        "aicpaPeerReview": {
+          "result": "enrolled",
+          "detail": "Enrolled; no accepted peer review published yet"
+        },
+        "nasbaFirmLicense": {
+          "status": "active",
+          "state": "TX",
+          "checkedOn": "2026-08-01"
+        }
+      },
+      "evidence": [],
+      "sources": [
+        {
+          "list": "aicpa-peer-review-public-file",
+          "url": "https://peerreview.aicpa.org/public_file_search.html",
+          "checkedOn": "2026-08-01",
+          "result": "Enrolled, no accepted review yet"
+        }
+      ],
+      "concerns": [],
+      "location": { "city": "Austin", "state": "TX", "country": "US" },
+      "matchRequires": "name-and-location",
+      "founded": "2024",
+      "reviewedBy": "grc-team",
+      "reviewedOn": "2026-08-01",
+      "nextReview": "2027-02-01",
+      "notes": "Shared surname entry: requires a matching location to disambiguate from Miller & Associates in Boston, MA."
+    }
+  ]
+}
