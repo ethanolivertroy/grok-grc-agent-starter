@@ -6,111 +6,113 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RECIPE_PATH = path.join(REPO_ROOT, "grok-bot/questionnaires/recipe.json");
+const SCHEMA_PATH = path.join(REPO_ROOT, "grok-bot/questionnaires/recipe.schema.json");
 const CARD_PATH = path.join(REPO_ROOT, "grok-bot/questionnaires/template-card.svg");
 
-const VALID_AVATAR_SHAPES = new Set([
-  "blob",
-  "pebble",
-  "bean",
-  "egg",
-  "squircle",
-  "tablet",
-  "capsule",
-  "cylinder",
-  "hex",
-  "gem",
-  "crystal",
-  "wedge",
-  "shield",
-  "dome",
-  "arch",
-  "cloud",
-  "teardrop",
-  "leaf",
-  "square",
-  "sparkle",
-  "clover",
-  "flower",
-  "heart",
-  "house",
-  "star",
-]);
+type RecipeSchema = {
+  $schema: string;
+  required: string[];
+  properties: {
+    profile: {
+      required: string[];
+      properties: {
+        avatarColor: { enum: string[] };
+        avatarShape: { enum: string[] };
+      };
+    };
+    memory: {
+      items: {
+        required: string[];
+        properties: { kind: { enum: string[] } };
+      };
+    };
+    skills: { items: { required: string[] } };
+    routines: { items: { required: string[] } };
+    plugins: { items: { required: string[] } };
+    gettingStarted: { required: string[] };
+  };
+};
 
-const VALID_AVATAR_COLORS = new Set([
-  "black",
-  "brown",
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "cyan",
-  "blue",
-  "violet",
-  "magenta",
-  "gray",
-]);
+test("grok-bot/questionnaires/recipe.json conforms to recipe.schema.json", () => {
+  const schema = JSON.parse(fs.readFileSync(SCHEMA_PATH, "utf8")) as RecipeSchema;
+  assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
 
-test("grok-bot/questionnaires/recipe.json matches the Grok Bot template schema", () => {
+  const validShapes = new Set(schema.properties.profile.properties.avatarShape.enum);
+  const validColors = new Set(schema.properties.profile.properties.avatarColor.enum);
+  const validMemoryKinds = new Set(schema.properties.memory.items.properties.kind.enum);
+
   const raw = fs.readFileSync(RECIPE_PATH, "utf8");
   assert.ok(Buffer.byteLength(raw, "utf8") < 512 * 1024, "recipe stays compact");
 
-  const recipe = JSON.parse(raw) as {
-    profile: { name: string; description: string; avatarColor?: string; avatarShape?: string };
-    memory: Array<{ kind?: string; content: string }>;
-    skills: Array<{ name: string; description: string; content: string }>;
-    routines: Array<{ name: string; slug: string; description: string; content: string }>;
-    plugins: Array<{ name: string; pluginId: string }>;
-    gettingStarted?: { skill: string };
+  const recipe = JSON.parse(raw) as Record<string, unknown>;
+  const allowedTopLevel = new Set(Object.keys(schema.properties));
+  for (const key of Object.keys(recipe)) {
+    assert.ok(allowedTopLevel.has(key), `unexpected top-level key: ${key}`);
+  }
+  for (const req of schema.required) {
+    assert.ok(req in recipe, `missing required top-level key: ${req}`);
+  }
+
+  const profile = recipe.profile as {
+    name: string;
+    description: string;
+    avatarColor?: string;
+    avatarShape?: string;
   };
-
-  assert.ok(recipe.profile.name.trim().length > 0);
-  assert.ok(recipe.profile.description.trim().length > 0);
-  if (recipe.profile.avatarShape !== undefined) {
-    assert.ok(
-      VALID_AVATAR_SHAPES.has(recipe.profile.avatarShape),
-      `invalid avatarShape: ${recipe.profile.avatarShape}`,
-    );
+  assert.ok(profile.name.trim().length > 0);
+  assert.ok(profile.description.trim().length > 0);
+  if (profile.avatarShape !== undefined) {
+    assert.ok(validShapes.has(profile.avatarShape), `invalid avatarShape: ${profile.avatarShape}`);
   }
-  if (recipe.profile.avatarColor !== undefined) {
-    assert.ok(
-      VALID_AVATAR_COLORS.has(recipe.profile.avatarColor),
-      `invalid avatarColor: ${recipe.profile.avatarColor}`,
-    );
+  if (profile.avatarColor !== undefined) {
+    assert.ok(validColors.has(profile.avatarColor), `invalid avatarColor: ${profile.avatarColor}`);
   }
 
-  assert.ok(Array.isArray(recipe.memory) && recipe.memory.length > 0);
-  for (const item of recipe.memory) {
-    assert.ok(item.kind === "profile" || item.kind === "log");
+  const memory = recipe.memory as Array<{ kind?: string; content: string }>;
+  assert.ok(Array.isArray(memory) && memory.length > 0);
+  for (const item of memory) {
+    if (item.kind !== undefined) {
+      assert.ok(validMemoryKinds.has(item.kind), `invalid memory kind: ${item.kind}`);
+    }
     assert.ok(item.content.trim().length > 0);
   }
 
-  assert.ok(Array.isArray(recipe.skills) && recipe.skills.length > 0);
+  const skills = recipe.skills as Array<{ name: string; description: string; content: string }>;
+  assert.ok(Array.isArray(skills) && skills.length > 0);
   const skillNames = new Set<string>();
-  for (const skill of recipe.skills) {
-    assert.ok(skill.name.trim().length > 0);
-    assert.ok(skill.description.trim().length > 0);
-    assert.ok(skill.content.trim().length > 0);
+  for (const skill of skills) {
+    for (const req of schema.properties.skills.items.required) {
+      assert.ok(typeof (skill as Record<string, unknown>)[req] === "string");
+      assert.ok(((skill as Record<string, string>)[req] ?? "").trim().length > 0);
+    }
     assert.ok(!skillNames.has(skill.name), `duplicate skill name: ${skill.name}`);
     skillNames.add(skill.name);
   }
 
-  assert.ok(Array.isArray(recipe.routines) && recipe.routines.length > 0);
+  const routines = recipe.routines as Array<{
+    name: string;
+    slug: string;
+    description: string;
+    content: string;
+  }>;
+  assert.ok(Array.isArray(routines) && routines.length > 0);
   const slugs = new Set<string>();
-  for (const routine of recipe.routines) {
-    assert.ok(routine.name.trim().length > 0);
-    assert.ok(routine.slug.trim().length > 0);
-    assert.ok(routine.description.trim().length > 0);
-    assert.ok(routine.content.trim().length > 0);
+  for (const routine of routines) {
+    for (const req of schema.properties.routines.items.required) {
+      assert.ok(typeof (routine as Record<string, unknown>)[req] === "string");
+      assert.ok(((routine as Record<string, string>)[req] ?? "").trim().length > 0);
+    }
     assert.ok(!slugs.has(routine.slug), `duplicate routine slug: ${routine.slug}`);
     slugs.add(routine.slug);
   }
 
   assert.ok(Array.isArray(recipe.plugins));
 
-  if (recipe.gettingStarted !== undefined) {
+  const gettingStarted = recipe.gettingStarted as { skill: string } | undefined;
+  if (gettingStarted !== undefined) {
     assert.ok(
-      skillNames.has(recipe.gettingStarted.skill),
-      `gettingStarted.skill must name one of this recipe's skills: ${recipe.gettingStarted.skill}`,
+      skillNames.has(gettingStarted.skill),
+      `gettingStarted.skill must name one of this recipe's skills: ${gettingStarted.skill}`,
     );
   }
 });

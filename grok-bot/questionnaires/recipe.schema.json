@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.schema.json",
+  "title": "Grok Bot Template Recipe",
+  "description": "Portable schema for a Grok Bot template recipe (profile, standing rules/memory, skills, routines, plugins, and getting-started skill). Give recipe.json to your main Grok Bot to recreate the bot even without a share link.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "memory", "skills", "routines", "plugins"],
+  "properties": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the Grok Bot."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short summary of what the bot does and its operating boundaries."
+        },
+        "avatarColor": {
+          "type": "string",
+          "enum": [
+            "black",
+            "brown",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "cyan",
+            "blue",
+            "violet",
+            "magenta",
+            "gray"
+          ]
+        },
+        "avatarShape": {
+          "type": "string",
+          "enum": [
+            "blob",
+            "pebble",
+            "bean",
+            "egg",
+            "squircle",
+            "tablet",
+            "capsule",
+            "cylinder",
+            "hex",
+            "gem",
+            "crystal",
+            "wedge",
+            "shield",
+            "dome",
+            "arch",
+            "cloud",
+            "teardrop",
+            "leaf",
+            "square",
+            "sparkle",
+            "clover",
+            "flower",
+            "heart",
+            "house",
+            "star"
+          ]
+        }
+      }
+    },
+    "memory": {
+      "type": "array",
+      "description": "Standing rules and durable memories seeded into the new bot.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["profile", "log"]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Reusable on-demand procedures installed on the bot.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "content"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "content": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "routines": {
+      "type": "array",
+      "description": "Scheduled recurring tasks the bot runs on a cadence.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "slug", "description", "content"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "content": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "description": "Optional connector or plugin references bundled with the bot.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "pluginId"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "pluginId": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "gettingStarted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill"],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Must match the `name` of one entry in `skills`."
+        }
+      }
+    }
+  }
+}

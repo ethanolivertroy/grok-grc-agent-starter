@@ -11,13 +11,19 @@ Every test runs locally against fictional company fixtures (`company/`, Meridian
 
 [![Security Questionnaires Bot: Add to Grok Bot](grok-bot/questionnaires/template-card.svg)](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)
 
-[Open public template postcard](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE) · [Launch directly in Grok Bot](https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1) · [Inspect recipe.json](grok-bot/questionnaires/recipe.json) · [15-minute manual build-along](grok-bot/questionnaires/README.md)
+[Open public template postcard](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE) · [Launch directly in Grok Bot](https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1) · [Inspect recipe.json](grok-bot/questionnaires/recipe.json) · [JSON Schema](grok-bot/questionnaires/recipe.schema.json) · [Manual build-along](grok-bot/questionnaires/README.md)
+
+**Prefer to build directly from the repo (works even if the share link is ever retired)?** Point your main Grok Bot at `recipe.json`:
+
+```text
+Create a new Grok Bot called "Security Questionnaires Bot" using the profile, standing rules (memory), skills, and routines in https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.json (schema in recipe.schema.json). Then load demo-approved-answers.md as my test knowledge base.
+```
 
 ## Repository layout
 
 | Path | What it contains |
 | --- | --- |
-| `grok-bot/questionnaires/` | Published Grok Bot template card (`template-card.svg`), recipe (`recipe.json`), standing rules (`instructions.md`), and a sample approved knowledge base (`demo-approved-answers.md`) |
+| `grok-bot/questionnaires/` | Published Grok Bot template card (`template-card.svg`), portable recipe (`recipe.json`), JSON Schema (`recipe.schema.json`), standing rules (`instructions.md`), and sample approved KB (`demo-approved-answers.md`) |
 | `agents/vendor-intake/` | Agent SDK point-in-time TPRM intake agent: 30-day dedup, domain/KEV/EPSS lookups, `lookup_auditor`, deterministic `compute_risk_score`, and human-approved `record_assessment` |
 | `agents/tprm-monitor/` | Agent SDK continuous TPRM monitor: overdue reassessments, CISA KEV watch on registered vendors, shadow SaaS integration reconciliation, and human-approved `update_vendor_status` |
 | `company/` | Fictional Meridian Software vendor security policy, vendor registry, auditor registry, and scan fixtures |
@@ -46,7 +52,11 @@ Live model turns in the playground require a Cursor credential (`CURSOR_API_KEY`
 
 ## Setting up the Questionnaires Grok Bot
 
-Click the **Add to Grok Bot** template card above (or open [https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)) to import the published template directly with its standing rules, 4 skills, and 5 routines. You can also inspect `grok-bot/questionnaires/recipe.json` or follow the 15-minute manual build-along in `grok-bot/questionnaires/README.md` using `demo-approved-answers.md` to test verbatim answering and gap abstention.
+Three ways to create your bot, all backed by the same `grok-bot/questionnaires/recipe.json`:
+
+1. **One-click template:** click the **Add to Grok Bot** card above (or open [https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)).
+2. **Point your main Grok Bot at the schema + recipe:** paste the prompt above so your main Grok Bot reads `recipe.json` (validated against `recipe.schema.json`) and creates the bot for you. This works permanently even if the share link is ever removed.
+3. **15-minute manual build-along:** follow `grok-bot/questionnaires/README.md`, paste `instructions.md`, and upload `demo-approved-answers.md` to test verbatim answering and gap abstention.
 
 ## How the TPRM risk engine works
 

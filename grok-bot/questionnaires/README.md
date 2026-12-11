@@ -7,10 +7,19 @@ Grok Bot template for answering customer security questionnaires and ad-hoc secu
 - **One-click template postcard:** [https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE](https://x.ai/bot/oLdIX1ZstlPm23zFQy7FE)
 - **Launch directly in Grok Bot:** [https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1](https://cursor.com/grok-bot/link/v1/bot-template?id=oLdIX1ZstlPm23zFQy7FE&open=1)
 
+## Option 2: Point your main Grok Bot at `recipe.json` (durable fallback)
+
+Even if the share link above is ever retired or disabled, the complete bot definition lives in [`recipe.json`](recipe.json) (formal schema in [`recipe.schema.json`](recipe.schema.json)). Open your main Grok Bot and paste:
+
+```text
+Create a new Grok Bot from https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/recipe.json using its profile, standing rules (memory), skills, and routines (schema in recipe.schema.json). Then load https://raw.githubusercontent.com/ethanolivertroy/grc-agents-starter/main/grok-bot/questionnaires/demo-approved-answers.md so we can test it.
+```
+
 ## Files
 
 - [`template-card.svg`](template-card.svg): clickable template preview card linked to the live public Grok Bot template
-- [`recipe.json`](recipe.json): exact Grok Bot template recipe published to the share link (`profile`, `memory`, `skills`, `routines`, `gettingStarted`)
+- [`recipe.json`](recipe.json): exact Grok Bot template recipe (`profile`, `memory`, `skills`, `routines`, `gettingStarted`)
+- [`recipe.schema.json`](recipe.schema.json): JSON Schema (Draft 2020-12) defining the Grok Bot template recipe format
 - [`instructions.md`](instructions.md): copy-paste standing rules for manual setup
 - [`demo-approved-answers.md`](demo-approved-answers.md): five fictional Meridian Software KB entries for a 15-minute live build-along (omits SCIM and uptime SLA % so you can test the refusal rules)
 
