@@ -13,7 +13,7 @@
     "eval": "agent-sdk eval --dir ."
   },
   "dependencies": {
-    "@grok/agent-sdk": "0.7.8",
+    "@grok/agent-sdk": "0.8.7",
     "zod": "^4.6.6"
   },
   "devDependencies": {
